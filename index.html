@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a2b">
+<meta name="description" content="WinNobel — a fictional award and newsroom generator. A parody project; not affiliated with the Nobel Foundation.">
+<title>WinNobel — Your Moment in History</title>
+<style>
+:root{--navy:#101a2b;--navy2:#17263d;--ink:#172033;--muted:#687386;--gold:#c9a75b;--gold2:#f0d99b;--paper:#f6f3eb;--white:#fff;--line:#e5e8ee;--red:#c83c3c;--green:#26765d;--shadow:0 18px 55px #101a2b18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f6f9;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{height:66px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff16}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em}.brand-mark{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:20px}.brand small{display:block;font-size:9px;letter-spacing:.18em;color:#aeb9c9;font-weight:600}.toplinks{display:flex;gap:8px}.toplinks button{background:transparent;border:0;color:#dce4ef;padding:9px 12px;border-radius:8px;font-size:13px}.toplinks button:hover{background:#ffffff14}.hero{background:linear-gradient(120deg,#101a2b,#1b304b 65%,#263d59);color:white;padding:66px 22px 58px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #c9a75b35;border-radius:50%;right:-90px;top:-220px;box-shadow:0 0 0 45px #c9a75b0a,0 0 0 90px #c9a75b08}.hero-inner{max-width:1180px;margin:auto;position:relative;z-index:1}.eyebrow{color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font:clamp(38px,6vw,70px)/1.02 Georgia,serif;max-width:760px;margin:18px 0}.hero h1 em{color:var(--gold2);font-weight:400}.hero p{color:#c5d0df;max-width:620px;font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:0;border-radius:9px;padding:12px 18px;font-weight:750;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{transform:translateY(-1px);filter:brightness(1.04)}.btn-gold{background:var(--gold2);color:#292315}.btn-dark{background:#ffffff14;color:white;border:1px solid #ffffff35}.btn-primary{background:var(--navy);color:white}.btn-red{background:#c93434;color:white}.btn-light{background:#eef1f5;color:#273247}.btn-small{padding:8px 11px;font-size:12px}.disclaimer{font-size:11px!important;color:#9eabbc!important;margin-top:24px}.container{max-width:1180px;margin:34px auto;padding:0 22px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.section-head h2{font:32px/1.1 Georgia,serif;margin:0;color:var(--navy)}.section-head p{margin:7px 0 0;color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head h3{margin:0;font-size:16px}.panel-body{padding:20px}.field{margin-bottom:15px}.field label{display:block;font-size:12px;font-weight:800;color:#39465a;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #dce1e8;border-radius:8px;padding:11px 12px;background:#fff;color:#172033;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#b99a55;box-shadow:0 0 0 3px #c9a75b20}.field textarea{min-height:78px;resize:vertical}.field .hint{font-size:11px;color:#8993a2;margin-top:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.upload{border:1px dashed #c5ccd6;border-radius:9px;padding:12px;background:#fafbfd}.upload input{padding:7px;border:0}.check{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#596579}.check input{margin-top:3px}.preview-wrap{padding:16px;background:#e9edf2}.news-canvas{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 10px 28px #0b142b30;background:#111}.result-tools{padding:15px;display:flex;gap:9px;flex-wrap:wrap;border-top:1px solid var(--line)}.result-tools .btn{flex:1;min-width:110px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.stat{background:white;border:1px solid var(--line);border-radius:11px;padding:13px}.stat strong{display:block;font:26px Georgia,serif;color:var(--navy)}.stat span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#7b8798;font-weight:800}.result-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:22px}.content-card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}.content-card h3{font:24px Georgia,serif;margin:0 0 12px;color:var(--navy)}.content-card p{color:#4d596b}.article-kicker{font-size:10px;color:var(--red);font-weight:900;letter-spacing:.16em;text-transform:uppercase}.article-title{font:30px/1.12 Georgia,serif!important;color:#172033!important;margin:8px 0 12px!important}.article-meta{font-size:11px;color:#8791a0;border-bottom:1px solid var(--line);padding-bottom:12px}.article-body{white-space:pre-line;font-size:14px;line-height:1.75}.quote{border-left:3px solid var(--gold);padding:9px 14px;background:#faf8f1;font:italic 17px Georgia,serif;margin:14px 0}.mini-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tabbar{display:flex;gap:6px;overflow:auto;padding:8px;background:#edf0f4;border-radius:10px;margin-bottom:14px}.tabbar button{border:0;background:transparent;padding:9px 12px;border-radius:7px;font-size:12px;font-weight:800;color:#677286;white-space:nowrap}.tabbar button.active{background:white;color:var(--navy);box-shadow:0 2px 8px #101a2b12}.tab-content{display:none}.tab-content.active{display:block}.paper-preview{background:#fffefa;border:1px solid #e7e1d3;padding:22px;color:#292929}.paper-preview h4{font:26px Georgia,serif;margin:4px 0}.paper-preview .journal{border-bottom:3px double #333;padding-bottom:9px;font-size:10px;letter-spacing:.13em}.paper-preview p{font:13px/1.65 Georgia,serif}.certificate{background:#f8f0d9;border:8px double #b89a55;padding:30px;text-align:center;color:#59451e}.certificate .seal{font-size:48px;color:#aa873b}.certificate h3{font:38px Georgia,serif;letter-spacing:.08em;margin:4px}.certificate .winner{font:32px Georgia,serif;margin:18px 0;color:#302719}.history-list{display:grid;gap:9px}.history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:9px}.history-item strong{display:block}.history-item small{color:var(--muted)}.empty{padding:28px;text-align:center;color:#8a94a3;border:1px dashed #d4dae2;border-radius:10px}.footer{background:var(--navy);color:#aeb9c9;padding:30px 22px;margin-top:60px;text-align:center;font-size:12px}.footer strong{color:white}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#14243a;color:white;padding:11px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.toplinks button{padding:8px 7px}.hero{padding-top:48px}}@media(max-width:560px){.topbar{height:58px;padding:0 14px}.toplinks button{font-size:11px}.brand{font-size:13px}.hero{padding:45px 18px}.container{padding:0 14px;margin:25px auto}.section-head h2{font-size:27px}.panel-body{padding:15px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:22px}.result-tools .btn{min-width:calc(50% - 8px)}.certificate{padding:18px}.certificate h3{font-size:27px}.certificate .winner{font-size:25px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">W</span><span>WINNOBEL<small>INTERNATIONAL INSTITUTE OF ABSOLUTELY NOTHING</small></span></div>
+  <nav class="toplinks"><button data-scroll="generator">Create award</button><button data-scroll="results">Newsroom</button><button data-scroll="hall">Hall of fame</button></nav>
+</header>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">A completely fictional institution · Est. whenever</div>
+  <h1>Your moment in <em>history.</em><br>Probably.</h1>
+  <p>Nominate yourself for an extraordinary achievement, survive our questionable committee, and watch the international media make a very big deal out of it.</p>
+  <div class="hero-actions"><button class="btn btn-gold" data-scroll="generator">✦ Create my Nobel Prize</button><button class="btn btn-dark" data-scroll="hall">Explore the Hall of Fame</button></div>
+  <p class="disclaimer">PARODY PROJECT. Not affiliated with, endorsed by, or connected to the Nobel Foundation or any real award institution.</p>
+ </div>
+</section>
+
+<main>
+<section class="container" id="generator">
+ <div class="section-head"><div><div class="eyebrow" style="color:#9a7836">The nomination desk</div><h2>Begin your award journey</h2><p>Enter your details. The committee is waiting (it has no other plans).</p></div></div>
+ <div class="layout">
+  <section class="panel">
+   <div class="panel-head"><h3>① Nomination form</h3><span style="font-size:10px;color:#9aa3b0">ALL FIELDS OPTIONAL</span></div>
+   <div class="panel-body">
+    <div class="field"><label for="winner">WINNER'S NAME</label><input id="winner" maxlength="60" placeholder="e.g. Alex Example" value=""></div>
+    <div class="two">
+     <div class="field"><label for="age">AGE</label><input id="age" type="number" min="1" max="120" placeholder="25"></div>
+     <div class="field"><label for="category">AWARD CATEGORY</label><select id="category"><option>Physics</option><option>Chemistry</option><option>Medicine</option><option>Literature</option><option>Peace</option><option>Economic Sciences</option><option>Advanced Procrastination</option><option>Unnecessary Inventions</option><option>Potato Research</option><option>Digital Archaeology</option><option>Household Diplomacy</option></select></div>
+    </div>
+    <div class="field"><label for="discovery">YOUR REVOLUTIONARY ACHIEVEMENT</label><textarea id="discovery" maxlength="260" placeholder="Describe the discovery that changed absolutely everything..."></textarea><div class="hint">Tip: the more unnecessarily specific, the better.</div></div>
+    <div class="field"><label for="reason">WHY DO YOU DESERVE THIS PRIZE?</label><textarea id="reason" maxlength="220" placeholder="Because someone had to do it."></textarea></div>
+    <div class="field"><label for="photo">WINNER PHOTOGRAPH (OPTIONAL)</label><div class="upload"><input id="photo" type="file" accept="image/*"><div class="hint">Your image stays in this browser and is used only to compose your graphic.</div></div></div>
+    <div class="field"><label for="style">NEWS BROADCAST STYLE</label><select id="style"><option value="global">Global News Network</option><option value="public">Public Broadcasting Service</option><option value="tokyo">Tokyo International News</option><option value="tabloid">The Daily Extraordinary</option></select></div>
+    <label class="check"><input type="checkbox" id="showStats" checked> Include fictional statistics on the news graphic.</label>
+    <button class="btn btn-primary" id="generate" style="width:100%;margin-top:18px">🏆 Submit nomination & announce my victory</button>
+    <p class="hint" style="text-align:center">Committee deliberation time: approximately 1.4 seconds.</p>
+   </div>
+  </section>
+  <section class="panel" id="results">
+   <div class="panel-head"><h3>② International newsroom</h3><span class="eyebrow" style="color:#a17e37">LIVE · FICTIONAL</span></div>
+   <div class="preview-wrap"><canvas id="newsCanvas" class="news-canvas" width="1200" height="675" aria-label="Generated fictional news broadcast graphic"></canvas></div>
+   <div class="result-tools">
+    <button class="btn btn-primary btn-small" id="downloadPng">↓ Save PNG</button><button class="btn btn-light btn-small" id="downloadJpg">↓ Save JPG</button><button class="btn btn-light btn-small" id="regenerate">↻ Regenerate</button><button class="btn btn-light btn-small" id="changePhoto">▧ Change photo</button>
+   </div>
+   <div class="panel-body" style="padding-top:0"><div class="stats">
+    <div class="stat"><strong id="statCred">—</strong><span>Scientific credibility</span></div>
+    <div class="stat"><strong id="statReach">—</strong><span>Estimated media reach</span></div>
+    <div class="stat"><strong id="statPapers">—</strong><span>Research papers</span></div>
+    <div class="stat"><strong id="statFunds">—</strong><span>Prize endowment</span></div>
+   </div></div>
+  </section>
+ </div>
+ <div class="result-grid">
+  <section class="content-card">
+   <div class="article-kicker">Special report · Fictional news</div>
+   <h3 class="article-title" id="articleTitle">Your Nobel moment is waiting to happen.</h3>
+   <div class="article-meta" id="articleMeta">THE WINNOBEL NEWSROOM · STOCKHOLM · NOT REAL NEWS</div>
+   <div class="article-body" id="articleBody">Complete the nomination form and the newsroom will prepare a report about your extraordinary achievement.</div>
+   <div class="quote" id="articleQuote">“We are taking this extremely seriously, despite all available evidence.” — A fictional committee spokesperson</div>
+   <div class="mini-actions"><button class="btn btn-light btn-small" id="newHeadline">↻ New headline</button><button class="btn btn-light btn-small" id="newInterview">🎙 New interview quote</button><button class="btn btn-light btn-small" id="copyArticle">Copy article</button></div>
+  </section>
+  <section class="content-card">
+   <div class="tabbar">
+    <button class="active" data-tab="speech">Speech</button><button data-tab="paper">Research paper</button><button data-tab="certificate">Certificate</button>
+   </div>
+   <div class="tab-content active" id="tab-speech"><h3>Acceptance speech</h3><p id="speechText">Ladies and gentlemen, distinguished guests, and whoever accidentally opened this website: thank you. I would like to dedicate this award to curiosity, persistence, and the many hours I spent avoiding more important tasks.</p><button class="btn btn-light btn-small" id="newSpeech">Generate another speech</button></div>
+   <div class="tab-content" id="tab-paper"><div class="paper-preview" id="paperPreview"><div class="journal">JOURNAL OF QUESTIONABLE DISCOVERIES · FICTIONAL PUBLICATION</div><h4>A Preliminary Investigation into Doing Absolutely Nothing</h4><small>By Your Name · 2026</small><p><b>Abstract.</b> This fictional study explores an achievement of uncertain practical value and unexpectedly high ceremonial recognition.</p><p><b>Conclusion.</b> Further research is unnecessary, according to the author.</p></div><button class="btn btn-light btn-small" id="newPaper" style="margin-top:12px">Generate another paper</button></div>
+   <div class="tab-content" id="tab-certificate"><div class="certificate" id="certificate"><div class="seal">✥</div><div style="font-size:10px;letter-spacing:.2em">THE INTERNATIONAL INSTITUTE OF ABSOLUTELY NOTHING</div><h3>NOBEL PRIZE</h3><div style="font-size:10px;letter-spacing:.16em">FICTIONAL AWARD CERTIFICATE</div><p>This certificate is presented to</p><div class="winner" id="certName">YOUR NAME</div><p>For extraordinary contributions to</p><b id="certCategory">ADVANCED PROCRASTINATION</b><p id="certReason">For an achievement of questionable significance.</p><div style="margin-top:25px;font-size:10px">STOCKHOLM · 2026 · NOT AN OFFICIAL NOBEL PRIZE</div></div><button class="btn btn-light btn-small" id="downloadCert" style="margin-top:12px">↓ Save certificate PNG</button></div>
+  </section>
+ </div>
+</section>
+
+<section class="container" id="hall">
+ <div class="section-head"><div><div class="eyebrow" style="color:#9a7836">The archives</div><h2>Hall of Fame</h2><p>Your locally saved fictional laureates. This list belongs to this browser only.</p></div><button class="btn btn-light btn-small" id="clearHistory">Clear history</button></div>
+ <div class="panel"><div class="panel-body"><div id="historyList" class="history-list"><div class="empty">No laureates recorded yet. History is made one questionable achievement at a time.</div></div></div></div>
+</section>
+</main>
+<footer class="footer"><strong>WINNOBEL</strong><br>International Institute of Absolutely Nothing<br><br>This is a fictional parody generator. All awards, institutions, statistics, quotations and news reports are invented. No real Nobel Prize is awarded here.<br><br>© <span id="year"></span> WinNobel · A little harmless nonsense.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const canvas=$("newsCanvas"),ctx=canvas.getContext("2d");
+let current=null,photoImage=null,photoData=null,headlineIndex=0,quoteIndex=0;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const formatDate=()=>new Intl.DateTimeFormat("en",{year:"numeric",month:"long",day:"numeric"}).format(new Date());
+const safe=(s,max=220)=>String(s||"").trim().slice(0,max);
+const defaults={
+achievements:["for demonstrating that a sufficiently long pause can be mistaken for strategic thinking","for discovering a new method of locating lost objects by giving up and sitting down","for proving that the snooze button is a misunderstood instrument of time management","for pioneering a groundbreaking approach to doing the bare minimum with maximum confidence","for a discovery so specific that only three people understand it, including the inventor"],
+reasons:["The committee was unable to find a convincing reason not to.","Their contribution has raised more questions than answers.","The achievement was completed without a clearly defined objective.","The research budget was mostly spent on snacks.","No previous candidate had submitted an application this confidently."],
+quotes:["We were surprised, then confused, then contractually obliged to congratulate the winner.","This discovery changes very little, but it changes that very little in a profound way.","The committee unanimously agreed to stop asking follow-up questions.","We believe this work represents the current limit of human curiosity.","Our external reviewers requested that we clarify what exactly happened."],
+reporters:["Mira Ledger","Jonas Fielding","R. T. Clipboard","Amelia Brief","Theo Deadline"],
+channels:{global:"GLOBAL NEWS NETWORK",public:"WORLD PUBLIC BROADCAST",tokyo:"TOKYO INTERNATIONAL NEWS",tabloid:"THE DAILY EXTRAORDINARY"}
+};
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2300)}
+function getData(){
+ const name=safe($("winner").value,60)||"Alex Example";
+ const category=$("category").value;
+ const achievement=safe($("discovery").value,260)||pick(defaults.achievements);
+ const reason=safe($("reason").value,220)||pick(defaults.reasons);
+ const age=Math.max(1,Math.min(120,parseInt($("age").value,10)||rnd(24,68)));
+ return {name,category,achievement,reason,age,style:$("style").value,showStats:$("showStats").checked,date:formatDate(),id:Date.now()};
+}
+function stats(){return {cred:(Math.random()*8+91).toFixed(1)+"%",reach:(rnd(2,98)/10).toFixed(1)+"M",papers:rnd(3,84),funds:"$"+(rnd(1,95)*10)+"M"}}
+function wrapText(text,maxWidth){const words=text.split(/\s+/);let lines=[],line="";for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
+function drawImageCover(img,x,y,w,h){const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h)}
+function drawNews(){
+ if(!current)return;
+ const d=current;const W=canvas.width,H=canvas.height;
+ ctx.clearRect(0,0,W,H);
+ const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,"#17283d");g.addColorStop(1,"#080d15");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // Photo window
+ const px=26,py=26,pw=W-52,ph=H-52;
+ ctx.save();ctx.beginPath();ctx.roundRect(px,py,pw,ph,20);ctx.clip();
+ if(photoImage){drawImageCover(photoImage,px,py,pw,ph)}
+ else{
+  const bg=ctx.createLinearGradient(px,py,px+pw,py+ph);bg.addColorStop(0,"#647c8d");bg.addColorStop(.48,"#30485e");bg.addColorStop(1,"#182638");ctx.fillStyle=bg;ctx.fillRect(px,py,pw,ph);
+  ctx.strokeStyle="#d4bc7a35";ctx.lineWidth=2;for(let i=0;i<12;i++){ctx.beginPath();ctx.arc(900,190,45+i*31,0,Math.PI*2);ctx.stroke()}
+  ctx.fillStyle="#f0d99b";ctx.font="bold 22px Arial";ctx.fillText("THE WORLD IS WATCHING",72,145);
+  ctx.fillStyle="#ffffff";ctx.font="bold 78px Georgia";ctx.fillText("NOBEL",70,260);ctx.font="bold 38px Arial";ctx.fillText("AWARD ANNOUNCEMENT",74,315);
+ }
+ // dark overlay
+ const shade=ctx.createLinearGradient(0,py+ph*.42,0,py+ph);shade.addColorStop(0,"#07101a00");shade.addColorStop(.25,"#07101a9c");shade.addColorStop(1,"#050a12f2");ctx.fillStyle=shade;ctx.fillRect(px,py,pw,ph);
+ ctx.restore();
+ // channel bug
+ ctx.fillStyle="#d12f37";ctx.fillRect(W-335,52,282,44);ctx.fillStyle="#fff";ctx.font="bold 21px Arial";ctx.fillText("● FICTIONAL LIVE",W-321,81);
+ ctx.fillStyle="#fff";ctx.font="bold 30px Arial";ctx.fillText(defaults.channels[d.style],W-500,130);
+ ctx.fillStyle="#e8d59e";ctx.font="bold 18px Arial";ctx.fillText("THE AWARD DESK  "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}),W-500,158);
+ // top left category
+ ctx.fillStyle="#1d83b9";ctx.fillRect(58,58,12,95);ctx.fillStyle="#fff";ctx.font="bold 25px Arial";ctx.fillText("SPECIAL REPORT",84,91);ctx.font="bold 18px Arial";ctx.fillStyle="#dce7f0";ctx.fillText(d.category.toUpperCase()+"  /  LAUREATE "+d.age,84,124);
+ // lower third
+ ctx.fillStyle="#f4f3ed";ctx.fillRect(58,430,460,63);ctx.fillStyle="#172033";ctx.font="bold 34px Arial";ctx.fillText(d.name.toUpperCase().slice(0,25),78,472);
+ ctx.fillStyle="#c52f36";ctx.fillRect(530,430,280,63);ctx.fillStyle="#fff";ctx.font="bold 26px Arial";ctx.fillText("NOBEL LAUREATE",550,470);
+ ctx.fillStyle="#07101a";ctx.globalAlpha=.9;ctx.fillRect(58,510,W-116,112);ctx.globalAlpha=1;
+ ctx.fillStyle="#fff";ctx.font="bold 37px Arial";
+ const headline=makeHeadline(d);const lines=wrapText(headline,W-160).slice(0,2);lines.forEach((line,i)=>ctx.fillText(line,82,557+i*45));
+ if(d.showStats){ctx.fillStyle="#d5b96f";ctx.font="bold 17px Arial";ctx.fillText("CREDIBILITY "+d.stats.cred+"     GLOBAL REACH "+d.stats.reach+"     RESEARCH PAPERS "+d.stats.papers,78,660)}
+ ctx.fillStyle="#ffffff";ctx.font="bold 15px Arial";ctx.fillText("FICTIONAL PARODY  •  NOT A REAL NOBEL ANNOUNCEMENT",58,ph+py-14);
+}
+function makeHeadline(d){
+ const list=[
+ `${d.name} WINS NOBEL PRIZE FOR ${d.category.toUpperCase()} BREAKTHROUGH`,
+ `HISTORIC MOMENT: ${d.name.toUpperCase()} RECOGNISED FOR ${d.achievement.toUpperCase()}`,
+ `WORLD REACTS AS ${d.name.toUpperCase()} RECEIVES FICTIONAL NOBEL HONOUR`,
+ `COMMITTEE ANNOUNCES ${d.name.toUpperCase()} AS THIS YEAR'S ${d.category.toUpperCase()} LAUREATE`
+ ];return list[headlineIndex%list.length]
+}
+function generate(){
+ current=getData();current.stats=stats();headlineIndex=0;quoteIndex=0;
+ drawNews();updateText();saveHistory();toast("The committee has reached a decision.");
+}
+function updateText(){
+ const d=current;if(!d)return;
+ $("statCred").textContent=d.stats.cred;$("statReach").textContent=d.stats.reach;$("statPapers").textContent=d.stats.papers;$("statFunds").textContent=d.stats.funds;
+ $("articleTitle").textContent=makeHeadline(d);
+ $("articleMeta").textContent=`${defaults.channels[d.style]} · ${d.date} · STOCKHOLM · FICTIONAL REPORT`;
+ $("articleBody").textContent=`STOCKHOLM — In a decision that has prompted a mixture of applause and requests for clarification, ${d.name}, aged ${d.age}, has been named the fictional recipient of the WinNobel Prize in ${d.category}.\n\nThe committee cited the laureate's achievement: ${d.achievement}. The announcement was accompanied by an unusually brief technical explanation and a lengthy pause while the judges attempted to understand the nomination.\n\nWhen asked why the work mattered, the laureate offered the following justification: “${d.reason}”\n\nThe institute said the award recognises curiosity, persistence and the ability to turn an ordinary occurrence into an internationally discussed event. No real prize, money or official recognition is associated with this announcement.`;
+ $("articleQuote").textContent=`“${pick(defaults.quotes)}” — ${pick(defaults.reporters)}, fictional committee spokesperson`;
+ $("certName").textContent=d.name.toUpperCase();$("certCategory").textContent=d.category.toUpperCase();$("certReason").textContent=d.achievement;
+ $("speechText").textContent=`Distinguished guests, members of the entirely fictional committee, and everyone watching from home: thank you. I accept this award on behalf of curiosity, persistence, and the belief that even the most ordinary idea deserves an unnecessarily dramatic announcement. My discovery — ${d.achievement} — would not have been possible without ${d.reason.toLowerCase()} I would also like to thank the committee for its swift deliberation and its refusal to ask too many questions. Thank you.`;
+ $("paperPreview").innerHTML=`<div class="journal">JOURNAL OF QUESTIONABLE DISCOVERIES · FICTIONAL PUBLICATION</div><h4>${d.achievement.charAt(0).toUpperCase()+d.achievement.slice(1)}</h4><small>By ${escapeHtml(d.name)} · ${new Date().getFullYear()}</small><p><b>Abstract.</b> This fictional paper examines the proposition that ${escapeHtml(d.achievement)}. The investigation was conducted using an unspecified methodology and a level of confidence that may not be warranted.</p><p><b>Methodology.</b> The author reviewed the available evidence, considered several alternative explanations, and then proceeded with the original conclusion.</p><p><b>Results.</b> Findings were described as remarkable by the author. Independent replication is pending.</p><p><b>Conclusion.</b> ${escapeHtml(d.reason)} Further research may be considered after lunch.</p><small>Disclaimer: entirely fictional research; no actual scientific finding is claimed.</small>`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function downloadCanvas(type,name){if(!current){toast("Generate an award first.");return}const a=document.createElement("a");a.download=name+"."+ (type==="image/jpeg"?"jpg":"png");a.href=canvas.toDataURL(type,.94);a.click()}
+function downloadElement(id,name){
+ const el=$(id),c=document.createElement("canvas"),w=1200,h=800;c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#f8f0d9";x.fillRect(0,0,w,h);x.strokeStyle="#b89a55";x.lineWidth=18;x.strokeRect(18,18,w-36,h-36);x.strokeRect(34,34,w-68,h-68);x.textAlign="center";x.fillStyle="#aa873b";x.font="64px Georgia";x.fillText("✥",600,140);x.fillStyle="#59451e";x.font="20px Arial";x.fillText("THE INTERNATIONAL INSTITUTE OF ABSOLUTELY NOTHING",600,195);x.font="64px Georgia";x.fillText("NOBEL PRIZE",600,290);x.font="20px Arial";x.fillText("FICTIONAL AWARD CERTIFICATE",600,335);x.font="22px Georgia";x.fillText("This certificate is presented to",600,410);x.font="54px Georgia";x.fillText(current?current.name:"YOUR NAME",600,490);x.font="22px Georgia";x.fillText("For extraordinary contributions to "+(current?current.category:"the unknown"),600,555);x.font="18px Arial";x.fillText(current?current.achievement:"A questionable achievement",600,600);x.font="16px Arial";x.fillText("STOCKHOLM · "+new Date().getFullYear()+" · NOT AN OFFICIAL NOBEL PRIZE",600,700);const a=document.createElement("a");a.download=name+".png";a.href=c.toDataURL("image/png");a.click()
+}
+function saveHistory(){
+ if(!current)return;let arr=JSON.parse(localStorage.getItem("winnobel-history")||"[]");if(arr.some(x=>x.id===current.id))return;
+ arr.unshift({id:current.id,name:current.name,category:current.category,achievement:current.achievement,date:current.date,stats:current.stats});arr=arr.slice(0,30);try{localStorage.setItem("winnobel-history",JSON.stringify(arr))}catch(e){}renderHistory()
+}
+function renderHistory(){
+ const arr=JSON.parse(localStorage.getItem("winnobel-history")||"[]");const host=$("historyList");
+ if(!arr.length){host.innerHTML='<div class="empty">No laureates recorded yet. History is made one questionable achievement at a time.</div>';return}
+ host.innerHTML=arr.map(x=>`<div class="history-item"><div><strong>${escapeHtml(x.name)} <span style="font-size:11px;color:#9b7a39">· ${escapeHtml(x.category)}</span></strong><small>${escapeHtml(x.date)} · ${escapeHtml(x.achievement)}</small></div><button class="btn btn-light btn-small" data-load="${x.id}">View</button></div>`).join("");
+ host.querySelectorAll("[data-load]").forEach(b=>b.addEventListener("click",()=>{const x=arr.find(a=>a.id===Number(b.dataset.load));if(x){current={...x,age:30,style:"global",showStats:true};$("winner").value=x.name;$("category").value=x.category;$("discovery").value=x.achievement;drawNews();updateText();$("generator").scrollIntoView({behavior:"smooth"})}}))
+}
+function loadPhoto(file){
+ if(!file)return;if(!file.type.startsWith("image/")){toast("Please choose an image file.");return}
+ const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{photoImage=img;photoData=reader.result;if(current)drawNews();else{current=getData();current.stats=stats();drawNews();current=null}toast("Photograph loaded.")};img.src=reader.result};reader.readAsDataURL(file)
+}
+$("generate").addEventListener("click",generate);
+$("regenerate").addEventListener("click",()=>{if(!current){generate();return}current.stats=stats();headlineIndex++;drawNews();updateText();toast("News broadcast regenerated.")});
+$("newHeadline").addEventListener("click",()=>{if(!current){generate();return}headlineIndex++;updateText();drawNews()});
+$("newInterview").addEventListener("click",()=>{if(!current){generate();return}quoteIndex++;$("articleQuote").textContent=`“${defaults.quotes[quoteIndex%defaults.quotes.length]}” — ${pick(defaults.reporters)}, fictional committee spokesperson`});
+$("newSpeech").addEventListener("click",()=>{if(!current){generate();return}const d=current;$("speechText").textContent=`Thank you to the committee for this completely fictional honour. I would like to thank ${pick(["my family","the scientific community","the internet","an unnamed source of inspiration","the person who invented coffee"])} and everyone who supported my research into ${d.achievement}. I hope this achievement inspires future generations to question what counts as an achievement. Thank you.`});
+$("newPaper").addEventListener("click",()=>{if(!current){generate();return}const d=current;$("paperPreview").querySelector("p").textContent="Abstract. "+pick(["The present paper explores an idea whose time may or may not have arrived.","This investigation was conducted under conditions of considerable uncertainty.","The results were unexpected, especially to the research team."])+" The central subject was "+d.achievement+"."});
+$("downloadPng").addEventListener("click",()=>downloadCanvas("image/png","winnobel-news"));$("downloadJpg").addEventListener("click",()=>downloadCanvas("image/jpeg","winnobel-news"));$("downloadCert").addEventListener("click",()=>{if(!current){generate()}downloadElement("certificate","winnobel-certificate")});
+$("copyArticle").addEventListener("click",async()=>{if(!current){generate()}const text=$("articleTitle").textContent+"\n\n"+$("articleBody").textContent+"\n\n"+$("articleQuote").textContent+"\n\nFICTIONAL PARODY — NOT REAL NEWS";try{await navigator.clipboard.writeText(text);toast("Article copied.")}catch(e){toast("Clipboard access unavailable in this browser.")}});
+$("photo").addEventListener("change",e=>loadPhoto(e.target.files[0]));$("changePhoto").addEventListener("click",()=>$("photo").click());
+$("clearHistory").addEventListener("click",()=>{if(confirm("Clear the locally saved Hall of Fame?")){localStorage.removeItem("winnobel-history");renderHistory();toast("Local history cleared.")}});
+document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.scroll).scrollIntoView({behavior:"smooth"})));
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab-content").forEach(x=>x.classList.toggle("active",x.id==="tab-"+b.dataset.tab))}));
+$("year").textContent=new Date().getFullYear();renderHistory();
+current={name:"YOUR NAME",category:"PHYSICS",age:30,achievement:"for a discovery of questionable significance",reason:"the committee was unable to find a reason not to",style:"global",showStats:true,stats:{cred:"99.9%",reach:"12.4M",papers:42,funds:"$250M"}};drawNews();current=null;
+})();
+</script>
+</body>
+</html>
